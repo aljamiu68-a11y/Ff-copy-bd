@@ -1,0 +1,18 @@
+/* BANGLA FIRE · css/ff-banner.css — Daily banner.
+   (@keyframes live in animation.css) */
+#ffBn{position:fixed;inset:0;z-index:40;display:none;align-items:center;justify-content:center;background:rgba(3,6,18,.78);backdrop-filter:blur(3px);font-family:system-ui,sans-serif}
+#ffBn.on{display:flex}
+#ffBnCard{position:relative;width:min(620px,90vw);height:min(300px,76vh);border-radius:16px;overflow:hidden;border:2px solid rgba(251,191,36,.75);box-shadow:0 14px 50px rgba(0,0,0,.7),0 0 30px rgba(251,191,36,.25);background:#0b1020}
+.ffBs{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;padding:0 7% 0 8%;opacity:0;transform:translateX(30px);transition:opacity .45s,transform .45s;pointer-events:none}
+.ffBs.on{opacity:1;transform:none;pointer-events:auto}
+.ffBs .big{position:absolute;right:6%;top:50%;transform:translateY(-55%);font-size:min(150px,30vh);filter:drop-shadow(0 8px 18px rgba(0,0,0,.55))}
+.ffBs .tag{align-self:flex-start;padding:2px 12px;border-radius:99px;background:rgba(0,0,0,.45);border:1px solid rgba(255,255,255,.45);color:#fde68a;font:800 11px system-ui;letter-spacing:.5px}
+.ffBs h2{margin:8px 0 4px;color:#fff;font:900 min(34px,8vh)/1.15 system-ui;text-shadow:0 3px 10px rgba(0,0,0,.7);max-width:62%}
+.ffBs p{margin:0 0 12px;color:#fff;opacity:.92;font:700 min(15px,3.8vh)/1.35 system-ui;text-shadow:0 2px 6px rgba(0,0,0,.7);max-width:58%}
+.ffBs button{align-self:flex-start;padding:9px 22px;border:0;border-radius:10px;background:linear-gradient(#ffd04a,#ff8a1a);color:#1a1000;font:900 15px system-ui;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.5)}
+#ffBnX{position:absolute;right:10px;top:10px;z-index:3;width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,255,255,.6);background:rgba(0,0,0,.55);color:#fff;font:700 17px system-ui;cursor:pointer;padding:0}
+#ffBnDots{position:absolute;left:0;right:0;bottom:10px;z-index:3;display:flex;gap:7px;justify-content:center}
+#ffBnDots i{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.4);cursor:pointer}
+#ffBnDots i.on{width:22px;border-radius:99px;background:#fbbf24}
+#ffBnSkip{position:absolute;left:12px;bottom:8px;z-index:3;display:flex;align-items:center;gap:6px;color:#fff;font:700 11px system-ui;opacity:.9;cursor:pointer}
+#ffBnSkip input{width:14px;height:14px;accent-color:#fbbf24}

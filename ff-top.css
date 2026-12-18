@@ -1,0 +1,12 @@
+/* BANGLA FIRE · css/ff-top.css — Top bar (currency, membership, download).
+   (@keyframes live in animation.css) */
+#menu#menu #lcur{left:192px!important;right:auto!important;justify-content:flex-start!important;gap:6px!important}
+#menu#menu #lcur #ffMem,#menu#menu #lcur #ffDl{flex:none;position:relative;width:34px;height:30px;padding:0!important;margin:0;border-radius:999px!important;display:flex;align-items:center;justify-content:center;font-size:16px;line-height:1;color:#fff;cursor:pointer;border:1px solid rgba(255,255,255,.4);box-shadow:0 3px 10px rgba(0,0,0,.45);transform:none!important}
+#menu#menu #lcur #ffMem{background:linear-gradient(135deg,#a855f7,#f59e0b)}
+#menu#menu #lcur #ffDl{background:linear-gradient(135deg,#0ea5e9,#22c55e)}
+#menu#menu #lcur #ffMem::after{content:'';position:absolute;right:1px;top:1px;width:8px;height:8px;border-radius:50%;background:#ef4444;border:1px solid #fff}
+@media(max-width:720px){#menu#menu #lcur{left:186px!important;gap:4px!important}#menu#menu #gold,#menu#menu #dia{min-width:56px;font-size:11px;padding:0 4px 0 8px!important;gap:4px}#menu#menu #gold::after,#menu#menu #dia::after{width:15px;height:15px;font-size:12px}#menu#menu #lcur #ffMem,#menu#menu #lcur #ffDl{width:28px;height:28px;font-size:13px}}
+
+/* 🌐 global top button (top bar, hidden on narrow phones to keep the row clear) */
+#menu#menu #lcur #ffGlobal{flex:none;width:34px;height:30px;padding:0;margin:0;border-radius:999px;display:flex;align-items:center;justify-content:center;font-size:16px;line-height:1;color:#fff;cursor:pointer;border:1px solid rgba(255,255,255,.4);background:linear-gradient(135deg,#0ea5e9,#6366f1);box-shadow:0 3px 10px rgba(0,0,0,.45)}
+@media(max-width:760px){#menu#menu #lcur #ffGlobal{display:none}}

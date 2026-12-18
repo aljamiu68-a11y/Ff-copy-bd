@@ -1,0 +1,62 @@
+/* BANGLA FIRE · css/ff-motion.css
+ * Free Fire style menu motion. Loaded after animation.css.
+ * Everything here is menu-only (lobby, modal, toast, banner). The in-match HUD is untouched.
+ * All motion is switched off when the player's device asks for reduced motion.
+ */
+
+/* ---------- press feedback on every menu button ---------- */
+#menu button,#modal button,#ffBn button{transition:transform .09s ease-out,filter .12s,box-shadow .15s,background .15s}
+#modal .row button:active:not(:disabled),#mb button:active:not(:disabled){transform:translateY(2px) scale(.96)}
+#menu .ffb:hover{filter:brightness(1.12)}
+#menu .ffb:active,#trBar button:active,#moreBtn:active{transform:scale(.92)!important;filter:brightness(1.25)}
+
+/* ---------- tap ripple (element is appended to <body> by ui-motion.js) ---------- */
+.bf-rip{position:fixed;z-index:9999;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;pointer-events:none;
+ border:2px solid rgba(253,224,71,.95);background:radial-gradient(circle,rgba(255,255,255,.5),rgba(253,224,71,.12) 65%,transparent 70%);
+ animation:bfRip .5s ease-out forwards}
+@keyframes bfRip{from{transform:scale(.4);opacity:.95}to{transform:scale(5.5);opacity:0}}
+
+/* ---------- modal: pop in, rows slide in one by one ---------- */
+#modal{animation:bfModalFade .2s ease-out}
+#mbox{animation:bfModalPop .3s cubic-bezier(.2,1.25,.4,1)}
+@keyframes bfModalFade{from{opacity:0}to{opacity:1}}
+@keyframes bfModalPop{0%{transform:translateY(18px) scale(.9);opacity:0}100%{transform:none;opacity:1}}
+#mb.bf-stg>.row,#mb.bf-stg>.sh{animation:bfRowIn .34s cubic-bezier(.2,.9,.3,1) both;animation-delay:calc(var(--i,0)*28ms)}
+@keyframes bfRowIn{from{opacity:0;transform:translateX(26px)}to{opacity:1;transform:none}}
+#mbox.bf-shake{animation:bfShake .32s}
+@keyframes bfShake{0%,100%{transform:none}20%{transform:translateX(-7px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(3px)}}
+
+/* ---------- lobby tiles: pop in on load, glow on hover, badge bounce ---------- */
+#menu .ffb{animation:bfTileIn .45s cubic-bezier(.2,1.3,.4,1) both}
+#menu .nb:nth-of-type(1){animation-delay:.03s}#menu .nb:nth-of-type(2){animation-delay:.08s}#menu .nb:nth-of-type(3){animation-delay:.13s}
+#menu .nb:nth-of-type(4){animation-delay:.18s}#menu .nb:nth-of-type(5){animation-delay:.23s}#menu .nb:nth-of-type(6){animation-delay:.28s}
+#bpBtn{animation:bfTileIn .45s .3s cubic-bezier(.2,1.3,.4,1) both,bfPassGlow 2.4s 1s infinite}
+@keyframes bfTileIn{from{opacity:0;transform:translateY(14px) scale(.7)}to{opacity:1;transform:none}}
+@keyframes bfPassGlow{0%,100%{box-shadow:0 3px 10px rgba(0,0,0,.55),0 0 0 rgba(251,191,36,0)}50%{box-shadow:0 3px 10px rgba(0,0,0,.55),0 0 20px rgba(251,191,36,.85)}}
+#nbE.dot::after,#nbT.dot::after{animation:bfDot 1.1s infinite}
+@keyframes bfDot{0%,100%{transform:scale(1)}50%{transform:scale(1.5)}}
+
+/* ---------- character area ---------- */
+#sq .sqs{animation:bfSlotPulse 2.6s infinite}
+@keyframes bfSlotPulse{0%,100%{border-color:rgba(255,255,255,.4)}50%{border-color:rgba(253,224,71,.95)}}
+#emoWheel.on button{animation:bfWheelPop .34s cubic-bezier(.2,1.5,.4,1) both}
+@keyframes bfWheelPop{from{opacity:0;transform:scale(.2)}to{opacity:1}}
+
+/* ---------- currency: bump + floating +N ---------- */
+.bf-bump{animation:bfBump .45s ease-out}
+@keyframes bfBump{0%{transform:scale(1)}30%{transform:scale(1.22);filter:brightness(1.4)}100%{transform:scale(1)}}
+.bf-float{position:fixed;z-index:9998;pointer-events:none;font:900 15px system-ui;color:#fde047;text-shadow:0 2px 3px #000,0 0 8px rgba(251,191,36,.8);animation:bfFloat 1s ease-out forwards}
+@keyframes bfFloat{from{transform:translateY(0);opacity:1}to{transform:translateY(-34px);opacity:0}}
+
+/* ---------- START button + banner ---------- */
+#play{animation:bfStartBreath 2.2s ease-in-out infinite}
+@keyframes bfStartBreath{0%,100%{filter:brightness(1)}50%{filter:brightness(1.14)}}
+#ffBnCard{animation:bfModalPop .38s cubic-bezier(.2,1.25,.4,1)}
+
+/* ---------- page fade between lobby and match ---------- */
+body.bf-fade::after{content:'';position:fixed;inset:0;z-index:9990;background:#000;pointer-events:none;animation:bfFadeOut .45s ease-out forwards}
+@keyframes bfFadeOut{from{opacity:.9}to{opacity:0}}
+
+@media (prefers-reduced-motion:reduce){
+ #menu *,#modal *,#ffBn *,#toast,.bf-rip,.bf-float,.bf-bump{animation:none!important;transition:none!important}
+}

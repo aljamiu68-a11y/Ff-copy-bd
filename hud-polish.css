@@ -1,0 +1,29 @@
+/* BANGLA FIRE · css/hud-polish.css  (loaded last)
+   In-match HUD: removes control overlaps found at 844x390.
+   Uses "#hud #id" (not !important) so the HUD layout editor's saved positions still win. */
+
+/* ping + mic move next to the pause/chat buttons (they used to sit on top of the weapon slots) */
+@media(min-width:761px){
+ #hud #pingBtn{right:auto;left:214px;top:8px;width:36px;height:36px;font-size:14px}
+ #hud #micBtn{right:auto;left:256px;top:8px;width:36px;height:36px;font-size:13px}
+}
+/* dual-weapon pill: slimmer, stays clear of the medkit button */
+#hud #akimboBtn{top:140px;height:26px;font-size:9px}
+#hud #med,#hud #swap{bottom:164px}
+
+/* left action grid: 3 + 3 buttons, nothing hides under the ammo/HP panel */
+#hud #pan{left:272px;right:auto;top:auto;bottom:88px}
+#hud #bars{width:190px;max-width:34vw;box-sizing:border-box}
+@media(max-width:760px){
+ #hud #bars{left:calc(50% + 70px);width:150px}
+}
+
+/* scope button never touches the top-right info panel on shorter screens */
+#hud #scope{bottom:min(240px,calc(100vh - 140px))}
+
+/* narrower phones: ping / mic / dual move to the free strip above the joystick */
+@media(max-width:760px) and (min-height:350px){
+ #hud #pingBtn{right:auto;left:12px;top:150px}
+ #hud #micBtn{right:auto;left:60px;top:150px}
+ #hud #akimboBtn{right:auto;left:108px;top:156px}
+}

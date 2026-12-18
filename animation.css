@@ -1,0 +1,124 @@
+/* BANGLA FIRE · css/animation.css — ALL animations live here (loaded last).
+   1) Smooth UI animations (lobby slide-in, button press, popups, START glow)
+   2) Game @keyframes moved out of the other stylesheets
+   3) Extra effects (toast, result screen, loading bar)
+   Uses standalone `scale`/`translate` so it never fights existing `transform` rules. */
+/* BANGLA FIRE - smooth UI animations (loaded last, so it can refine everything above)
+   Uses the standalone `scale` / `translate` properties so it never fights the
+   existing `transform` rules, and only animates transform/opacity (GPU friendly). */
+:root{--bfE:cubic-bezier(.2,.9,.3,1)}
+
+/* ---- press / hover feedback ---- */
+#menu button,#menu .pill,#menu .nb,#menu .ffb,#modal button,#modal .row,#ffBn button,#loginScr button{
+ transition:filter .15s ease,scale .14s var(--bfE),box-shadow .2s ease,background-color .2s ease,opacity .2s ease;
+ -webkit-tap-highlight-color:transparent;touch-action:manipulation;will-change:scale}
+@media(hover:hover){
+ #menu button:hover,#menu .pill:hover,#menu .nb:hover,#menu .ffb:hover,#modal button:hover,#ffBn button:hover,#loginScr button:hover{filter:brightness(1.15)}
+}
+#menu button:active,#menu .pill:active,#menu .nb:active,#menu .ffb:active,#modal button:active,#ffBn button:active,#loginScr button:active{scale:.93;filter:brightness(.9)}
+#menu #play:active{scale:.96}
+
+/* ---- lobby entrance (runs every time the lobby is shown) ---- */
+@keyframes bfInL{from{opacity:0;translate:-26px 0}}
+@keyframes bfInR{from{opacity:0;translate:26px 0}}
+@keyframes bfInT{from{opacity:0;translate:0 -18px}}
+@keyframes bfInB{from{opacity:0;translate:0 26px}}
+@keyframes bfFade{from{opacity:0}}
+@keyframes bfPop{from{opacity:0;scale:.9;translate:0 14px}}
+#menu #ltop{animation:bfInL .5s var(--bfE) backwards}
+#menu #lcur{animation:bfInT .5s .06s var(--bfE) backwards}
+#menu #trBar,#menu #moreBtn{animation:bfInT .5s .12s var(--bfE) backwards}
+#menu #lr{animation:bfInB .55s .1s var(--bfE) backwards}
+#menu #ffBar{animation:bfInB .5s .15s var(--bfE) backwards}
+#menu .ffb{animation:bfInL .45s .12s var(--bfE) backwards}
+#menu #lnav .ffb:nth-child(2){animation-delay:.17s}
+#menu #lnav .ffb:nth-child(3){animation-delay:.22s}
+#menu #lnav .ffb:nth-child(4){animation-delay:.27s}
+#menu #bbar .ffb:nth-child(2){animation-delay:.2s}
+#menu #bbar .ffb:nth-child(3){animation-delay:.25s}
+#menu #bbar .ffb:nth-child(4){animation-delay:.3s}
+#menu #bbar .ffb:nth-child(5){animation-delay:.35s}
+#menu #sq,#menu #lbEmoBtn,#menu #styleBtn{animation:bfFade .6s .25s ease backwards}
+
+/* ---- START button glow ---- */
+@keyframes bfGlow{
+ 0%,100%{box-shadow:0 6px 18px rgba(0,0,0,.5),0 0 0 0 rgba(251,191,36,0)}
+ 50%{box-shadow:0 6px 18px rgba(0,0,0,.5),0 0 22px 4px rgba(251,191,36,.55)}}
+#menu #play{animation:bfGlow 2.4s ease-in-out infinite}
+
+/* ---- popups ---- */
+#modal{animation:bfFade .2s ease}
+#ffBn.on{animation:bfFade .25s ease}
+#ffBn.on #ffBnCard{animation:bfPop .45s var(--bfE)}
+#mb,#mbox{scroll-behavior:smooth;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
+
+/* =====================================================================
+   LOBBY EXTRAS (Free Fire style): pet + collection tiles, news card,
+   quick buttons (invite / mic / chat) and clan badge
+   ===================================================================== */
+/* bottom row now holds 7 tiles */
+#menu#menu#menu #ffBar{width:calc(7*(var(--t) + var(--g)) + 10px)}
+#menu#menu#menu #ffPetBtn{left:calc(10px + 5*(var(--t) + var(--g)));bottom:10px;top:auto;right:auto}
+#menu#menu#menu #ffColBtn{left:calc(10px + 6*(var(--t) + var(--g)));bottom:10px;top:auto;right:auto}
+
+/* news card under the right column */
+#ffNews{position:absolute;right:10px;top:calc(52px + 3*(var(--t) + var(--g)) + 2px);width:calc(var(--t)*2.9);height:calc(var(--t)*1.15);z-index:6;overflow:hidden;
+ border-radius:12px;border:1px solid rgba(255,255,255,.28);border-bottom:3px solid rgba(0,0,0,.4);box-shadow:0 3px 10px rgba(0,0,0,.55);cursor:pointer;color:#fff;animation:bfInR .5s .2s var(--bfE) backwards}
+#ffNews .ns{position:absolute;inset:0;display:flex;align-items:center;gap:8px;padding:0 10px;opacity:0;translate:18px 0;transition:opacity .45s ease,translate .45s var(--bfE)}
+#ffNews .ns.on{opacity:1;translate:0 0}
+#ffNews .ns i{font-style:normal;font-size:calc(var(--t)*.6);line-height:1;filter:drop-shadow(0 2px 3px rgba(0,0,0,.6))}
+#ffNews .ns b{display:block;font:800 clamp(9px,2.6vh,12px)/1.15 "Hind Siliguri","Noto Sans Bengali",system-ui,sans-serif;text-shadow:0 1px 3px #000}
+#ffNews .ns small{display:block;font:600 clamp(7px,2vh,9px)/1.2 "Hind Siliguri","Noto Sans Bengali",system-ui,sans-serif;opacity:.9;text-shadow:0 1px 2px #000}
+#ffNews .nd{position:absolute;left:0;right:0;bottom:3px;display:flex;gap:4px;justify-content:center}
+#ffNews .nd u{width:5px;height:5px;border-radius:50%;background:rgba(255,255,255,.45);text-decoration:none}
+#ffNews .nd u.on{width:13px;border-radius:99px;background:#fbbf24}
+
+/* quick buttons: invite / mic / chat (right of the bottom row) */
+#ffQuick{position:absolute;left:calc(10px + 7*(var(--t) + var(--g)) + 2px);bottom:10px;z-index:6;display:flex;gap:6px;align-items:flex-end;animation:bfFade .6s .3s ease backwards}
+#ffQuick button{width:34px;height:34px;border-radius:50%;padding:0;font-size:16px;line-height:1;color:#fff;cursor:pointer;
+ border:1px solid rgba(255,255,255,.3);border-bottom:3px solid rgba(0,0,0,.4);background:linear-gradient(180deg,rgba(34,50,80,.85),rgba(10,16,30,.9));box-shadow:0 3px 10px rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center}
+#ffQuick button.off{filter:grayscale(1) brightness(.7)}
+
+/* clan badge inside the profile card */
+#ffClan{position:absolute;right:6px;bottom:5px;display:flex;align-items:center;gap:3px;padding:1px 7px 1px 5px;border-radius:99px;cursor:pointer;
+ background:linear-gradient(180deg,rgba(124,58,237,.85),rgba(30,27,75,.9));border:1px solid rgba(255,255,255,.4);color:#fff;font:800 9px system-ui;letter-spacing:.3px;text-shadow:0 1px 2px #000}
+#ffClan.none{background:rgba(30,41,59,.8);color:#cbd5e1}
+
+/* short phones: tighter tiles, hide the news card to avoid overlap */
+@media(max-height:340px){
+ #menu{--t:36px}
+ #ffNews{display:none}
+ #ffQuick button{width:30px;height:30px;font-size:14px}
+ #ffQuick{gap:4px}
+ #menu#menu#menu #lbEmoBtn{top:calc(50% + 4px)!important}
+}
+
+
+/* ===== Game @keyframes (moved from the other stylesheets) ===== */
+@keyframes pl{0%,100%{box-shadow:0 4px 0 #7c2d12,0 0 0 #ffb02e00}50%{box-shadow:0 4px 0 #7c2d12,0 0 22px #ffb02eaa}}
+@keyframes su{from{transform:translateY(18px);opacity:0}to{transform:none;opacity:1}}
+@keyframes dpop{0%{transform:translate(-50%,-50%) scale(1.45)}100%{transform:translate(-50%,-50%) scale(1)}}
+@keyframes tw{0%,100%{transform:rotate(0)}50%{transform:rotate(-90deg)}}
+@keyframes ksPop{0%{opacity:0;transform:translateX(-50%) skewX(-10deg) scale(.4)}18%{opacity:1;transform:translateX(-50%) skewX(-10deg) scale(1.12)}30%{transform:translateX(-50%) skewX(-10deg) scale(1)}82%{opacity:1;transform:translateX(-50%) skewX(-10deg) scale(1)}100%{opacity:0;transform:translateX(-50%) skewX(-10deg) scale(.85) translateY(-10px)}}
+@keyframes hpPulse{0%,100%{opacity:.35}50%{opacity:.85}}
+@keyframes elPop{0%{opacity:0;transform:translateX(-50%) translateY(10px) scale(.75)}15%{opacity:1;transform:translateX(-50%) translateY(0) scale(1.05)}28%{transform:translateX(-50%) scale(1)}82%{opacity:1}100%{opacity:0;transform:translateX(-50%) translateY(-8px) scale(.95)}}
+@keyframes modalSlide{from{opacity:0;transform:translateY(22px) scale(.96)}to{opacity:1;transform:none}}
+@keyframes tabFade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@keyframes katanaHud{0%{opacity:0;transform:rotate(-55deg) scale(.45)}25%{opacity:1;transform:rotate(15deg) scale(1.05)}100%{opacity:0;transform:rotate(125deg) scale(1.2)}}
+@keyframes shn{0%{left:-60%}55%,100%{left:130%}}
+@keyframes znp{50%{opacity:.45}}
+@keyframes lsp{to{transform:rotate(360deg)}}
+@keyframes lw{50%{box-shadow:0 0 0 3px rgba(239,68,68,.9),0 0 14px rgba(239,68,68,.8)}}
+
+/* ===== Extra effects ===== */
+@keyframes bfToast{from{opacity:0;translate:0 -10px}to{opacity:1;translate:0 0}}
+@keyframes bfResultIn{from{opacity:0;scale:.94}to{opacity:1;scale:1}}
+@keyframes bfShimmer{0%{background-position:-200% 0}100%{background-position:200% 0}}
+#toast{animation:bfToast .22s var(--bfE,ease-out) both}
+#result[style*="flex"]{animation:bfResultIn .35s var(--bfE,ease-out) both}
+#loadbar i,#lbar i{background-size:200% 100%;animation:bfShimmer 1.6s linear infinite}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}

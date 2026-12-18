@@ -1,0 +1,102 @@
+/* BANGLA FIRE · css/ff-lobby.css — Final Free-Fire-style lobby layout (overrides earlier lobby rules).
+   (@keyframes live in animation.css) */
+/* ===== FREE FIRE STYLE LOBBY (final layout; overrides earlier lobby patches) ===== */
+#menu{--t:clamp(40px,12vh,58px);--g:6px}
+#menu#menu #ffBar{left:4px;bottom:4px;width:calc(5*(var(--t) + var(--g)) + 10px);height:calc(var(--t) + 14px);border-radius:16px;background:linear-gradient(180deg,rgba(8,12,24,.35),rgba(8,12,24,.7));border:1px solid rgba(255,255,255,.12);pointer-events:none}
+#menu#menu#menu .ffb{font-family:"Hind Siliguri","Noto Sans Bengali",system-ui,sans-serif!important;font-weight:700!important;line-height:1.15!important;font-size:clamp(8px,2.5vh,11px)!important;text-transform:none!important}
+/* remove extra clutter */
+#menu#menu #res,#menu#menu #rank,#menu#menu #lst,#menu#menu #bfbrand,#menu#menu #sqInvBtn,#menu#menu #wchatBtn{display:none!important}
+#menu#menu #bbar,#menu#menu #lnav{display:contents!important}
+
+/* ---- icon tiles (shared) ---- */
+#menu#menu#menu .ffb{position:absolute!important;display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:3px;
+ width:var(--t);height:var(--t);min-width:0!important;min-height:0!important;padding:0!important;margin:0!important;
+ border-radius:12px!important;border:1px solid rgba(255,255,255,.24)!important;border-bottom:3px solid rgba(0,0,0,.4)!important;
+ background:linear-gradient(180deg,rgba(34,50,80,.82),rgba(10,16,30,.86))!important;color:#fff!important;
+ font:800 clamp(6.5px,2vh,8.5px)/1 system-ui,sans-serif!important;letter-spacing:.2px;text-transform:uppercase;text-align:center;white-space:nowrap;
+ transform:none!important;box-shadow:0 3px 10px rgba(0,0,0,.55)!important;backdrop-filter:blur(6px);text-shadow:0 1px 2px #000;cursor:pointer;overflow:visible}
+#menu#menu#menu .ffb::before{content:attr(data-ic);display:block;width:auto!important;height:auto!important;background:none!important;
+ font-size:calc(var(--t)*.46);line-height:1;filter:drop-shadow(0 2px 2px rgba(0,0,0,.6))}
+#menu#menu#menu .ffb:hover{transform:none!important;border-color:#fde047!important;background:linear-gradient(180deg,rgba(60,80,120,.9),rgba(14,22,40,.9))!important}
+#menu#menu#menu .ffb:active{transform:scale(.94)!important}
+
+/* left column: store / luck royale / events / missions */
+#menu#menu#menu .nb[data-s="Shop"]{left:10px;top:calc(70px + 0*(var(--t) + var(--g)))}
+#menu#menu#menu .nb[data-s="Royale"]{left:10px;top:calc(70px + 1*(var(--t) + var(--g)))}
+#menu#menu#menu .nb[data-s="Events"]{left:10px;top:calc(70px + 2*(var(--t) + var(--g)))}
+#menu#menu#menu .nb[data-s="Missions"]{left:10px;top:calc(70px + 3*(var(--t) + var(--g)))}
+/* bottom row: character / weapon / vault / loadout / trophies */
+#menu#menu#menu .nb[data-s="Heroes"]{left:calc(10px + 0*(var(--t) + var(--g)));bottom:10px;top:auto}
+#menu#menu#menu .nb[data-s="Weapon"]{left:calc(10px + 1*(var(--t) + var(--g)));bottom:10px;top:auto}
+#menu#menu#menu .nb[data-s="Vault"]{left:calc(10px + 2*(var(--t) + var(--g)));bottom:10px;top:auto}
+#menu#menu#menu #loBtn{left:calc(10px + 3*(var(--t) + var(--g)));bottom:10px;top:auto;right:auto}
+#menu#menu#menu .nb[data-s="Trophies"]{left:calc(10px + 4*(var(--t) + var(--g)));bottom:10px;top:auto}
+/* right column: pass / ranking / custom room */
+#menu#menu#menu #bpBtn{right:10px;left:auto;top:calc(52px + 0*(var(--t) + var(--g)))}
+#menu#menu#menu #lbBtn{right:10px;left:auto;top:calc(52px + 1*(var(--t) + var(--g)))}
+#menu#menu#menu #custBtn{right:10px;left:auto;top:calc(52px + 2*(var(--t) + var(--g)))}
+#menu#menu#menu #bpBtn{background:linear-gradient(180deg,#fbbf24,#ea580c)!important;color:#1c1102!important;text-shadow:none;border-color:#fde68a!important}
+/* beside the character: style + emote */
+#menu#menu#menu .ffs{width:calc(var(--t)*.8);height:calc(var(--t)*.8);border-radius:50%!important;left:calc(50% - 130px);right:auto;bottom:auto}
+#menu#menu#menu .ffs::before{font-size:calc(var(--t)*.38)}
+#menu#menu#menu #styleBtn{top:calc(50% - var(--t)*.8 - 4px)}
+#menu#menu#menu #lbEmoBtn{top:calc(50% + 4px)}
+
+/* ---- profile (top-left) ---- */
+#menu#menu #ltop{display:grid!important;width:fit-content;grid-template-columns:auto auto;grid-template-areas:"av nm" "av rk";row-gap:2px;align-items:center;column-gap:8px;
+ left:10px;top:8px;padding:4px 12px 4px 4px!important;border-radius:999px 14px 14px 999px!important;
+ background:linear-gradient(90deg,rgba(10,16,30,.85),rgba(10,16,30,.45))!important;border:1px solid rgba(255,255,255,.2)!important;
+ box-shadow:0 3px 10px rgba(0,0,0,.6)!important;backdrop-filter:blur(6px)!important;cursor:pointer}
+#menu#menu #ltop #av{grid-area:av;width:44px;height:44px}
+#menu#menu #ltop>div:nth-child(2){grid-area:nm;display:block!important}
+#menu#menu #ltop #pname{display:block!important;width:100px;padding:0!important;background:none!important;border:0!important;box-shadow:none!important;backdrop-filter:none!important;font:800 13px system-ui;color:#fff;text-shadow:0 1px 2px #000}
+#menu#menu #ltop #xpw{display:block!important;height:6px;width:100px;margin-top:4px;background:rgba(255,255,255,.2);border-radius:4px}
+#menu#menu #ltop #ffRankPill{grid-area:rk;display:block!important;margin:0;justify-self:start;font-size:9px;padding:1px 6px}
+#menu#menu #ltop #lvl{display:block!important;position:absolute;left:32px;top:33px;margin:0;padding:1px 6px!important;border-radius:8px;
+ background:linear-gradient(180deg,#fde047,#f59e0b)!important;color:#1c1102;border:1px solid #fff8!important;font:900 9px system-ui;box-shadow:0 1px 4px #000a}
+
+/* ---- currency + system icons (top-right) ---- */
+#menu#menu #lcur{left:auto!important;right:252px!important;top:9px!important;flex-wrap:nowrap!important;justify-content:flex-end!important;gap:6px!important;max-width:none!important}
+#menu#menu #gold,#menu#menu #dia{transform:none!important;border-radius:999px!important;height:30px;min-width:72px;padding:0 6px 0 12px!important;display:flex;align-items:center;justify-content:space-between;gap:8px;font:800 13px system-ui;cursor:pointer}
+#menu#menu #gold::after,#menu#menu #dia::after{content:'+';display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;background:#22c55e;color:#04210f;font:900 14px/1 system-ui}
+#menu#menu #trBar{position:absolute!important;right:50px;top:8px;gap:6px;z-index:7}
+#menu#menu #trBar button,#menu#menu #moreBtn{width:34px;height:34px;border-radius:10px;font-size:15px;line-height:1;padding:0!important;display:flex;align-items:center;justify-content:center;
+ background:linear-gradient(180deg,rgba(34,50,80,.85),rgba(10,16,30,.88));border:1px solid rgba(255,255,255,.28);color:#fff}
+#menu#menu #moreBtn{position:absolute!important;right:10px!important;top:8px!important;font-size:18px;font-weight:900}
+
+/* ---- squad slots (beside the character) ---- */
+#menu#menu #sq{display:flex!important;left:calc(50% + 92px);top:calc(50% - 70px);bottom:auto;flex-direction:column;gap:8px}
+#menu#menu #sq .sqs{width:calc(var(--t)*.9);height:calc(var(--t)*.9);font-size:26px}
+
+/* ---- customize popup (hidden until STYLE is tapped) ---- */
+#menu#menu #sw{display:none!important;left:10px;bottom:calc(var(--t) + 20px)!important;top:auto;z-index:9;max-width:92vw}
+#menu#menu #sw.open{display:flex!important;flex-wrap:wrap!important;white-space:normal!important;width:min(300px,40vw);max-height:46vh;overflow:auto;gap:6px!important}
+#menu#menu #sw #sws{display:flex;flex-wrap:wrap;gap:4px;width:100%}#menu#menu #sw #hds{margin:0}
+
+/* ---- mode + start (bottom-right) ---- */
+#menu#menu #lr{right:12px;bottom:10px;width:min(250px,34vw);background:none!important;border:0!important;box-shadow:none!important;backdrop-filter:none!important;padding:0!important}
+#menu#menu #modeBar{margin:0 0 6px!important}
+#menu#menu #modeBar button{border-radius:10px!important;padding:6px 10px!important;border:1px solid rgba(255,255,255,.28)!important;
+ background:linear-gradient(180deg,rgba(34,50,80,.85),rgba(10,16,30,.9))!important;font:800 12px system-ui!important;box-shadow:0 3px 10px rgba(0,0,0,.5)}
+#menu#menu #modeBar small{font:600 9px system-ui!important}
+#menu#menu #play{font-size:clamp(18px,6vh,24px);padding:clamp(8px,2.6vh,13px) 0!important;border-radius:10px}
+
+/* ---- emote wheel (tap the character) ---- */
+#emoWheel{position:absolute;left:50%;top:52%;width:0;height:0;z-index:8;pointer-events:none}
+#emoWheel button{position:absolute;width:var(--ew);height:var(--ew);margin:calc(var(--ew)/-2) 0 0 calc(var(--ew)/-2);border-radius:50%;border:2px solid rgba(255,255,255,.55);
+ background:radial-gradient(circle at 35% 28%,rgba(70,96,150,.95),rgba(10,16,30,.95));color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:0;cursor:pointer;
+ box-shadow:0 4px 14px rgba(0,0,0,.65),0 0 14px rgba(253,224,71,.25);transform:translate(0,0) scale(.2);opacity:0;transition:transform .22s cubic-bezier(.2,1.4,.4,1),opacity .18s;pointer-events:none;font-family:"Hind Siliguri","Noto Sans Bengali",system-ui,sans-serif}
+#emoWheel button i{font-style:normal;font-size:calc(var(--ew)*.42);line-height:1}
+#emoWheel button b{font:700 calc(var(--ew)*.17)/1 "Hind Siliguri","Noto Sans Bengali",system-ui,sans-serif;text-shadow:0 1px 2px #000}
+#emoWheel.on button{transform:translate(var(--x),var(--y)) scale(1);opacity:1;pointer-events:auto}
+#emoWheel button:active{background:radial-gradient(circle at 35% 28%,#fde68a,#f59e0b 70%);color:#1c1102;border-color:#fff}
+#menu#menu{--ew:clamp(46px,14.5vh,60px)}
+#menu.ew #sq,#menu.ew #lbEmoBtn,#menu.ew #styleBtn{opacity:0!important;pointer-events:none!important}
+
+/* --- fixes: level badge sits on top of the avatar; bigger tap target for team size --- */
+#menu#menu #ltop #lvl{z-index:3}
+#modeBar button:nth-child(2){min-height:40px;min-width:64px}
+/* narrow phones (e.g. 667px wide): squad/mic/chat buttons moved above the bottom bar so START is never covered */
+@media (max-width:720px){
+ #ffQuick{left:10px!important;bottom:calc(var(--t,46px) + 20px)!important}
+}
