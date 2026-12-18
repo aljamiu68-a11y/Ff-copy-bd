@@ -1,0 +1,41 @@
+{
+  "id": "./index.html",
+  "name": "BANGLA FIRE - Battle in Style",
+  "short_name": "BANGLA FIRE",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "fullscreen",
+  "display_override": [
+    "fullscreen",
+    "standalone"
+  ],
+  "orientation": "landscape",
+  "background_color": "#07040f",
+  "theme_color": "#0f0a1e",
+  "lang": "en",
+  "dir": "ltr",
+  "categories": [
+    "games"
+  ],
+  "description": "3D battle royale game with Solo, Duo, Squad, Clash Squad and 1v1 modes.",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

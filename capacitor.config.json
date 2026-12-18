@@ -1,0 +1,6 @@
+{
+  "appId": "com.banglafire.game",
+  "appName": "BANGLA FIRE",
+  "webDir": ".",
+  "bundledWebRuntime": false
+}

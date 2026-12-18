@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>BANGLA FIRE — Battle Royale</title>
+<meta name="claude:search" content="Zone Strike is an original 3D third-person battle royale game in the style of mobile survival shooters, with English instructions. The player fights bots, collects loot, builds shield walls and stays inside a shrinking zone. It works with touch or keyboard.">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#0f0a1e">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" href="icon-192.png">
+<title>BANGLA FIRE · Battle in Style</title>
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/hud.css">
+<link rel="stylesheet" href="css/screens.css">
+<link rel="stylesheet" href="css/lobby.css">
+<link rel="stylesheet" href="css/ff-lobby.css">
+<link rel="stylesheet" href="css/ff-banner.css">
+<link rel="stylesheet" href="css/ff-top.css">
+<link rel="stylesheet" href="css/animation.css">
+<link rel="stylesheet" href="css/ff-motion.css">
+<link rel="stylesheet" href="css/ff-online.css">
+<link rel="stylesheet" href="css/ff-extras.css">
+
+</head>
+<body>
+
+<div id="hud">
+<div id="lens"></div><div id="hurt"></div><div id="low"></div><div id="zn">⚠ OUTSIDE ZONE</div><canvas id="map" width="224" height="224"></canvas>
+<div id="top"></div><div id="feed"></div><div id="msg"></div><div id="ksBanner"></div><div id="lowHpVig"></div><div id="spdVig"></div><div id="elimCard"></div><div id="slashFx"></div><div id="pingBtn">📍</div><div id="micBtn">🎙️</div><div id="sqCmdBtn">👥 FOLLOW</div><div id="nitroBtn">🔥 NITRO</div><div id="hornBtn">📢 HORN</div><div id="skipSpawn">🏝️ SPAWN ISLAND · 8s ⏭</div><div id="akimboBtn">🔫 ডুয়াল</div><div id="fpsd"></div><div id="cross" class="xh xs-ring"></div><div id="pb">⏸</div><div id="qc">CHAT</div><div id="qcp"></div><div id="pause"><div class="pp"><h2>PAUSED</h2><button id="pr">RESUME</button><button id="pq">QUIT MATCH</button></div></div><div id="cmp"><div id="cmpi"></div></div><div id="slots"></div><div id="dmgi"><i></i></div><div class="b" id="smk">SMOKE</div><div class="b" id="inh">INH</div><div id="flscr"></div><div class="b" id="mine">MINE</div><div class="b" id="fls">FLASH</div><div class="b" id="pan">প্যান</div><div class="b" id="bon">BON</div><div class="b" id="frz">FROST</div><div class="b" id="dec">DECOY</div><div class="b" id="dome">DOME</div><div id="kban"></div><div id="poi"></div><div class="b" id="mlt">MELT 0</div><div class="b" id="flr">FLARE 0</div><div class="b" id="plt">PLATE 0</div><div class="b" id="adr">ADREN 0</div><div class="b" id="emp">EMP 0</div><div class="b" id="grpB">HOOK</div><div class="b" id="rad">RADAR</div><div class="b" id="qchat">RADIO</div><div class="b" id="bagBtn">🎒 BAG</div><div class="b" id="zip">ZIP</div><div class="b" id="ars">OPEN</div><div class="b" id="vend">BUY</div><div id="vbox"><b id="vtok">🪙 0 FF Tokens</b><button data-v="0">🛡 Vest Lv.3 (200)</button><button data-v="1">🧱 3x Wall (100)</button><button data-v="2">💊 2x Medkit (100)</button><button data-v="3">🎯 Sniper + Ammo (300)</button><button data-v="4">🔑 Arsenal Key (250)</button><button data-v="5">⚙ Gun Upgrade Chip (200)</button><button data-v="6">🪖 Helmet Lv.3 (180)</button><button data-v="7">🔥 AWM + Groza Box (400)</button><button data-v="8">📡 Airdrop Flare (250)</button><button data-v="9">🧪 2x Gloo Melter (120)</button><button data-v="10">🛡 3x Armor Plates (110)</button><button data-v="11">💉 2x Adrenaline (140)</button><button data-v="12">⚡ 2x EMP Grenade (130)</button><button data-v="13">📡 Portable Radar (160)</button><button class="vx" data-v="-1">Close</button></div><div id="ltl"></div><div id="gsi"><i></i></div><div id="rvb"><b></b><u><i></i></u></div><div id="tgi"><b></b><u><i></i></u></div><div id="spd"></div>
+<div id="bars"><div id="gun"></div><div id="arw"><div id="ar"></div></div><div id="epw"><div id="ep"></div></div><div id="hpw"><div id="hp"></div></div></div>
+<div id="joy"><div id="knob"></div></div>
+<div id="hm"></div><div class="b" id="fire">FIRE</div><div class="b" id="spr">RUN</div><div class="b" id="jump">JUMP</div><div class="b" id="wall">WALL</div><div class="b" id="rel">LOAD</div><div class="b" id="med">MED</div><div class="b" id="swap">GUN</div><div class="b" id="car">DRIVE</div><div class="b" id="scope">SCOPE</div><div class="b" id="crouch">CROUCH</div><div class="b" id="pick">PICK UP</div><div class="b" id="emo">EMOTE</div><div class="b" id="gren">GREN</div><div class="b" id="skill">SKILL</div>
+</div>
+
+<div id="hudEditor">
+ <div id="heBar"><span style="font:800 12px system-ui;color:#fde047;align-self:center">Drag buttons to customize HUD</span><button class="tb on" id="heSave">SAVE</button><button class="tb" id="heReset">RESET</button><button class="tb" id="heClose">CANCEL</button></div>
+</div>
+<div id="clBuilder">
+ <div style="font:900 16px system-ui;color:#fde047">🏗️ CRAFTLAND MAP BUILDER (12×12 Arena)</div>
+ <div style="font-size:12px;opacity:.8">Tap cells to cycle: Empty → 🧱 Wall → 📦 Crate</div>
+ <div class="cl-grid" id="clGrid"></div>
+ <div style="display:flex;gap:8px"><button class="tb on" id="clSave">SAVE &amp; PLAY</button><button class="tb" id="clClear">CLEAR</button><button class="tb" id="clClose">CLOSE</button></div>
+</div>
+<div id="rot"><i>📱</i>Rotate your phone<br>to landscape</div>
+<div id="load"><h1 style="background:linear-gradient(180deg,#fff 15%,#fde047 55%,#16a34a 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;letter-spacing:5px;font-size:44px">BANGLA FIRE</h1><div style="font:800 12px system-ui;letter-spacing:3px;color:#86efac;margin-top:4px">🇧🇩 BATTLE IN STYLE · PRO EDITION</div><div id="lbar"><div id="lfill"></div></div><div id="tip"></div></div>
+<div id="loginScr">
+ <div class="lg-card">
+  <h2 class="lg-title">BANGLA FIRE</h2>
+  <div class="lg-sub">🇧🇩 PLAYER PROFILE · SAVES ON THIS DEVICE</div>
+  <div id="lgSession" style="display:none">
+   <div class="lg-pill" id="lgUserBadge">👤 Player</div>
+   <div style="font-size:12px;opacity:.75;margin-bottom:10px" id="lgUidTxt">UID: --</div>
+   <button class="lg-tap" id="lgTapBtn">▶ TAP TO BEGIN</button>
+   <div style="display:flex;gap:8px;margin-top:10px">
+    <button class="lg-btn lg-guest" id="lgSwitchBtn" style="margin:0;font-size:12px">🔄 Switch Account</button>
+    <button class="lg-btn lg-guest" id="lgOutBtn" style="margin:0;font-size:12px;color:#fca5a5">🚪 Log Out</button>
+   </div>
+  </div>
+  <div id="lgProviders">
+   <button class="lg-btn lg-google" id="lgGoogleBtn"><span>G</span> Sign in with Google</button>
+   <button class="lg-btn lg-fb" id="lgFbBtn"><span>f</span> Sign in with Facebook</button>
+   <button class="lg-btn lg-vk" id="lgVkBtn"><span>V</span> Sign in with VK</button>
+   <button class="lg-btn lg-mail" id="lgMailBtn">✉ Sign in / Sign up with Email</button>
+   <button class="lg-btn lg-guest" id="lgGuestBtn">👤 Continue as Guest</button>
+   <div style="font-size:11px;opacity:.65;margin-top:6px">Progress is saved on this device only</div>
+  </div>
+  <div id="lgForm" style="display:none;text-align:left">
+   <div style="display:flex;gap:6px;margin-bottom:10px">
+    <button class="tb on" id="lgTabIn" style="flex:1">SIGN IN</button>
+    <button class="tb" id="lgTabUp" style="flex:1">CREATE ACCOUNT</button>
+   </div>
+   <input class="lg-inp" id="lgNick" placeholder="Player Nickname (e.g. DhakaKing)" maxlength="12" style="display:none">
+   <input class="lg-inp" id="lgEmail" type="email" placeholder="Email or Username">
+   <div style="position:relative">
+    <input class="lg-inp" id="lgPass" type="password" placeholder="Password (min 4 chars)">
+    <button type="button" id="lgEye" style="position:absolute;right:8px;top:7px;background:none;border:none;color:#cbd5e1;cursor:pointer;font-size:14px">👁</button>
+   </div>
+   <div class="lg-err" id="lgErr"></div>
+   <button class="lg-btn lg-mail" id="lgSubmitBtn">SIGN IN &amp; PLAY</button>
+   <button class="lg-btn lg-guest" id="lgBackBtn">← Back to Login Options</button>
+  </div>
+  <div id="lgSoc" style="display:none;text-align:left">
+   <div style="font:800 14px system-ui;margin-bottom:8px;color:#fde047" id="lgSocTitle">Sign in with Google</div>
+   <input class="lg-inp" id="lgSocNick" placeholder="In-game Nickname" maxlength="12">
+   <input class="lg-inp" id="lgSocEmail" placeholder="Account Email">
+   <div class="lg-err" id="lgSocErr"></div>
+   <button class="lg-btn lg-mail" id="lgSocGo">CONTINUE</button>
+   <button class="lg-btn lg-guest" id="lgSocBack">← Back</button>
+  </div>
+ </div>
+</div>
+<div id="menu">
+ <div id="ltop"><div id="av">P</div><div><input id="pname" maxlength="12"><div id="xpw"><div id="xpf"></div></div></div><div class="pill" id="lvl">Lv 1</div><div id="ffRankPill">🏆 BRONZE</div></div>
+ <div id="bfbrand" style="position:fixed;left:50%;top:10px;transform:translateX(-50%);padding:4px 16px;border-radius:99px;background:linear-gradient(90deg,rgba(22,163,74,.75),rgba(220,38,38,.75));border:1px solid rgba(253,224,71,.7);font:900 12px system-ui;letter-spacing:2px;color:#fff;text-shadow:0 1px 3px #000;pointer-events:none;z-index:6">🇧🇩 BANGLA FIRE</div><div id="lcur"><button class="pill" id="appBtn" style="cursor:pointer;background:linear-gradient(90deg,#16a34a,#15803d);color:#fff;font-weight:800">📲 APP</button><button class="pill" id="sndBtn" style="cursor:pointer">🔊</button><button class="pill" id="mailBtn" style="cursor:pointer">✉</button><button class="pill" id="guildBtn" style="cursor:pointer">🛡 GUILD</button><button class="pill" id="frBtn" style="cursor:pointer">👥</button><button class="pill" id="uiBtn" style="background:linear-gradient(90deg,#0ea5e9,#8b5cf6)!important;color:#fff;font-weight:800;cursor:pointer">🎨 UI STUDIO</button><button class="pill" id="evoBtn" style="background:linear-gradient(90deg,#7c3aed,#f59e0b)!important;color:#fff;font-weight:800;cursor:pointer">🔥 EVO ACCESS</button><div class="pill" id="gold">🪙 0</div><div class="pill" id="dia">💎 0</div></div>
+ <div id="res"></div>
+ <div id="ffBar"></div><div id="lnav"><button class="nb ffb" data-s="Shop" data-ic="🛒">স্টোর</button><button class="nb ffb" data-s="Royale" data-ic="🎰">লাক রয়্যাল</button><button class="nb ffb" data-s="Events" id="nbE" data-ic="🎁">ইভেন্ট</button><button class="nb ffb" data-s="Vault" data-ic="🗄">ভল্ট</button><button class="nb ffb" data-s="Heroes" data-ic="🧑‍🚀">ক্যারেক্টার</button><button class="nb ffb" data-s="Weapon" data-ic="🔫">অস্ত্র</button><button class="nb ffb" data-s="Missions" data-ic="🎯">মিশন</button><button class="nb ffb" data-s="Trophies" id="nbT" data-ic="🏆">ট্রফি</button><button class="nb" data-s="Settings">SETTINGS</button></div>
+ <div id="sw"><span id="hn"></span><span id="sws"></span><span id="hds"></span><button id="fcb" class="hd" style="width:auto;padding:0 8px;font:700 11px system-ui"></button></div>
+ <div id="lr"><div id="modes" style="flex-wrap:wrap"><button class="mo">BR SOLO</button><button class="mo">BR DUO</button><button class="mo">BR SQUAD</button><button class="mo">CS-RANKED</button><button class="mo">LONE WOLF</button><button class="mo">ZOMBIE</button><button class="mo">TRAINING</button><button class="mo">BIG HEAD</button></div><div id="maps"></div><div id="mapn"></div><button id="play">শুরু করো</button></div><button id="lbEmoBtn" class="ffb ffs" data-ic="💃">ইমোট</button><button id="styleBtn" class="ffb ffs" data-ic="👕">স্টাইল</button>
+ <div id="bbar" style="position:fixed;left:12px;bottom:10px;display:flex;flex-wrap:wrap;max-width:56vw;gap:5px;z-index:6"><button class="pill" id="wchatBtn" style="cursor:pointer;font-size:11px;font-weight:800">💬 WORLD CHAT</button><button class="pill ffb" id="lbBtn" data-ic="📊">র‍্যাংক</button><button class="pill" id="sqInvBtn" style="cursor:pointer;font-size:11px;font-weight:800">👥 +SQUAD (1/4)</button><button class="pill ffb" id="custBtn" data-ic="🏠">কাস্টম রুম</button><button class="pill ffb" id="loBtn" data-ic="🎒">লোডআউট</button><button class="pill ffb" id="bpBtn" data-ic="🎖">বুইয়া পাস</button></div><div id="rank"></div><div id="sq"><div class="sqs">+</div><div class="sqs">+</div><div class="sqs">+</div></div><div id="lst"></div><div id="toast"></div><div id="modal"><div id="mbox"><div id="mh"><b id="mt"></b><button id="mx">✕</button></div><div id="mb"></div></div></div>
+</div>
+
+<script src="js/ui/style-picker.js"></script>
+<div id="result"><div id="rc"><div id="rt"></div><div id="rr"></div><div id="rg"></div><div id="rrw"></div><div id="rbs"><button id="rb">CONTINUE</button><button id="ra">PLAY AGAIN</button></div></div></div>
+<script src="lib/three.min.js"></script>
+<script src="js/game/00-setup.js"></script>
+<script src="js/game/01-data-maps.js"></script>
+<script src="js/game/02-world.js"></script>
+<script src="js/game/03-character-assets.js"></script>
+<script src="js/game/04-character.js"></script>
+<script src="js/game/05-match.js"></script>
+<script src="js/game/06-audio-fx.js"></script>
+<script src="js/game/07-combat.js"></script>
+<script src="js/game/08-abilities.js"></script>
+<script src="js/game/09-movement-ai.js"></script>
+<script src="js/game/10-game-loop.js"></script>
+<script src="js/game/11-save-data.js"></script>
+<script src="js/game/12-lobby-scene.js"></script>
+<script src="js/game/13-menus-store.js"></script>
+<script src="js/game/14-settings.js"></script>
+<script src="js/game/15-menus-progress.js"></script>
+<script src="js/game/16-game-modes.js"></script>
+<script src="js/game/17-input.js"></script>
+<script src="js/game/18-login-social.js"></script>
+<script src="js/game/19-lobby-widgets.js"></script>
+<script src="js/game/20-sound-extra.js"></script>
+<script src="js/game/21-stability.js"></script>
+<script src="js/game/22-smooth-move.js"></script>
+<script src="js/game/23-ff-extras.js"></script>
+
+<script src="js/ui/i18n-bn.js"></script>
+<script src="js/pwa/register-sw.js"></script>
+
+<div id="ffBn"><div id="ffBnCard"><button id="ffBnX" aria-label="বন্ধ করো">✕</button><div id="ffBnSl"></div><div id="ffBnDots"></div><label id="ffBnSkip"><input type="checkbox" id="ffBnChk">আজ আর দেখাবো না</label></div></div>
+<script src="js/ui/daily-banner.js"></script>
+
+<script src="js/ui/top-bar.js"></script>
+<script src="js/ui/leaderboard-client.js"></script>
+<link rel="stylesheet" href="css/hud-polish.css">
+<script src="js/ui/ui-sfx.js" defer></script>
+<script src="js/ui/ui-motion.js" defer></script>
+<script src="js/net/api.js" defer></script>
+<script src="js/net/mp.js" defer></script>
+<script src="js/ui/lobby-extra.js" defer></script>
+</body>
+</html>
